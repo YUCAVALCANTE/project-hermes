@@ -31,7 +31,7 @@ for (const b of $$('.idiomas button')) b.addEventListener('click', () => {
 const pouco = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // 100 toneladas fictícias em 20 contêineres de 5 toneladas.
-const CORES = [['#ff7257', '#d9503a', '#ff9a83'], ['#9c88e6', '#6a55bf', '#b3a3f2'], ['#f3b53a', '#cf9120', '#ffd27a']];
+const CORES = [['#f4511e', '#a92b14', '#ff7a45'], ['#26b6cf', '#137f97', '#6fdcec'], ['#ffc629', '#d9971a', '#ffdc72']];
 function caixa(x, y, c) {
   const w = 70, h = 36, d = 34; const [f, l, t] = CORES[c % 3];
   // face da frente, lateral e tampa em projeção isométrica
@@ -54,11 +54,11 @@ function desenhar() {
   const a = +$('#ca').value, c = +$('#cb').value, sai = Math.min(100, a + c), fica = 100 - sai;
   $('#ca-v').textContent = a + ' t'; $('#cb-v').textContent = c + ' t';
   let s = '';
-  s += chao(6, 212, 110, 230, '#3f3468') + chao(396, 212, 110, 230, '#3f3468') + chao(120, 500, 130, 380, '#51437f');
+  s += chao(6, 212, 110, 230, '#0d3390') + chao(396, 212, 110, 230, '#0d3390') + chao(120, 500, 130, 380, '#1748cf');
   s += patio(44, 176, a / 5, 0, 4) + patio(434, 176, c / 5, 1, 4) + patio(166, 466, fica / 5, 2, 7);
   s += `<text x="6" y="300">${L('Porto A embarca', 'Port A ships')} ${a} t</text><text x="396" y="300">${L('Porto B embarca', 'Port B ships')} ${c} t</text><text x="120" y="602">${L('No pátio ficam', 'Left in the yard:')} ${fica} t</text>`;
   $('#c-g').innerHTML = s;
-  $('#barra').innerHTML = [['#ff8a72', a, 'A'], ['#b8a8f3', c, 'B'], ['#f6bf4f', fica, L('Pátio', 'Yard')]].filter((x) => x[1]).map(([cor, v, n]) => `<span style="--c:${cor};flex:${v}">${v > 19 ? n + ' ' + v + ' t' : v > 9 ? v + ' t' : ''}</span>`).join('');
+  $('#barra').innerHTML = [['#ff7a45', a, 'A'], ['#26b6cf', c, 'B'], ['#ffc629', fica, L('Pátio', 'Yard')]].filter((x) => x[1]).map(([cor, v, n]) => `<span style="--c:${cor};flex:${v}">${v > 19 ? n + ' ' + v + ' t' : v > 9 ? v + ' t' : ''}</span>`).join('');
   const t = sai === 0 ? L('Com os dois portos parados, as 100 toneladas ficam no pátio.', 'With both ports stopped, all 100 tonnes stay in the yard.')
     : fica === 0 ? L('As 100 toneladas embarcam. Os dois portos dão conta, sem folga.', 'All 100 tonnes ship. The two ports manage, with nothing to spare.')
     : c === 40 ? L(`Mesmo com o porto B no máximo, ${fica} toneladas esperam o mês seguinte. O desvio não cabe.`, `Even with port B at its limit, ${fica} tonnes wait for the next month. The detour does not fit.`)
