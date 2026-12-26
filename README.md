@@ -1,4 +1,4 @@
-<p align="center"><a href="https://yucavalcante.com/project-hermes/"><img src="docs/img/capa.jpg" alt="Project Hermes: guindaste coral carregando contêineres num navio, em vista isométrica" width="100%"></a></p>
+<p align="center"><a href="https://yucavalcante.com/project-hermes/"><img src="docs/img/capa.jpg" alt="Project Hermes: navio visto de cima, com o nome escrito em contêineres" width="100%"></a></p>
 
 # Project Hermes
 
